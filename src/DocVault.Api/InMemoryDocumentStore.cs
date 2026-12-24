@@ -36,7 +36,17 @@ public class InMemoryDocumentStore : IDocumentStore
     //          Older versions must stay. Return null when the id doesn't exist.
     public DocumentVersion? AddVersion(Guid id, string fileName, long sizeBytes)
     {
-        throw new NotImplementedException("TODO(4)");
+        lock (_lock)
+        {
+            var document = _documents.GetValueOrDefault(id);
+            if (document == null)
+            {
+                return null;
+            }
+            var version = new DocumentVersion(document.Versions.Count + 1, fileName, sizeBytes, DateTimeOffset.UtcNow);
+            document.Versions.Add(version);
+            return version;
+        }
     }
 
     // TODO(5): return the documents whose title contains text, ignoring upper/lower case,
