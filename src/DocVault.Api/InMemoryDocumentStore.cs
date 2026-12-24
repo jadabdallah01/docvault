@@ -13,7 +13,13 @@ public class InMemoryDocumentStore : IDocumentStore
     //          Use DateTimeOffset.UtcNow for the upload time.
     public Document Create(string title, string fileName, long sizeBytes)
     {
-        throw new NotImplementedException("TODO(2)");
+        lock (_lock)
+        {
+            var document = new Document { Title = title };
+            document.Versions.Add(new DocumentVersion(1, fileName, sizeBytes, DateTimeOffset.UtcNow));
+            _documents[document.Id] = document;
+            return document;
+        }
     }
 
     // TODO(3): return the document, or null when the id doesn't exist.

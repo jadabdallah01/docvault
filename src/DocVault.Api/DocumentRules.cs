@@ -14,10 +14,10 @@ public static class DocumentRules
     {
         if (string.IsNullOrWhiteSpace(fileName))
             return false;
-        string extension= Path.GetExtension(fileName);
-        if (!AllowedExtensions.Contains(extension,StringComparer.OrdinalIgnoreCase))
+        string extension = Path.GetExtension(fileName);
+        if (!AllowedExtensions.Contains(extension, StringComparer.OrdinalIgnoreCase))
             return false;
-        if (sizeBytes <=0 || sizeBytes>MaxSizeBytes)
+        if (sizeBytes <= 0 || sizeBytes > MaxSizeBytes)
             return false;
         return true;
     }
