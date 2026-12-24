@@ -54,6 +54,9 @@ public class InMemoryDocumentStore : IDocumentStore
     //          Use LINQ: Where, OrderBy, ToList.
     public IReadOnlyList<Document> Search(string? text)
     {
-        throw new NotImplementedException("TODO(5)");
+        lock (_lock)
+        {
+            return _documents.Values.Where(d => string.IsNullOrWhiteSpace(text) || d.Title.Contains(text, StringComparison.OrdinalIgnoreCase)).OrderBy(d => d.Title).ToList();
+        }
     }
 }
