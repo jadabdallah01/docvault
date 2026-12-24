@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DocVault.Api/DocVault.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DocVault.Tests/DocVault.Tests.csproj" />
+  </Folder>
+</Solution>
