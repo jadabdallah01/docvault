@@ -12,6 +12,13 @@ public static class DocumentRules
     //   - sizeBytes is more than 0 and at most MaxSizeBytes
     public static bool IsValidFile(string? fileName, long sizeBytes)
     {
-        throw new NotImplementedException("TODO(1)");
+        if (string.IsNullOrWhiteSpace(fileName))
+            return false;
+        string extension= Path.GetExtension(fileName);
+        if (!AllowedExtensions.Contains(extension,StringComparer.OrdinalIgnoreCase))
+            return false;
+        if (sizeBytes <=0 || sizeBytes>MaxSizeBytes)
+            return false;
+        return true;
     }
 }
