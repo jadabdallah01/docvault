@@ -26,7 +26,10 @@ public class InMemoryDocumentStore : IDocumentStore
     //          (TryGetValue or GetValueOrDefault; _documents[id] would throw)
     public Document? Get(Guid id)
     {
-        throw new NotImplementedException("TODO(3)");
+        lock (_lock)
+        {
+            return _documents.GetValueOrDefault(id);
+        }
     }
 
     // TODO(4): add the next version to an existing document and return that version.
