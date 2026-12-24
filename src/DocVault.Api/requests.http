@@ -17,7 +17,7 @@ Content-Type: application/json
 GET {{host}}/documents?search=contract
 
 ### 4. Get one -> 200 (paste the id here)
-@id = 00000000-0000-0000-0000-000000000000
+@id = a9e9a078-b264-4aa6-9a68-62fa00c66d4a
 GET {{host}}/documents/{{id}}
 
 ### 5. Upload a second version -> 201

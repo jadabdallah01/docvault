@@ -22,6 +22,15 @@ app.MapPost("/documents", (CreateDocumentRequest request, IDocumentStore store) 
 });
 
 // TODO(6): GET /documents/{id:guid}            -> 200 with the document, or 404
+app.MapGet("/documents/{id:guid}", (Guid id, IDocumentStore store) =>
+{
+    var document = store.Get(id);
+
+    if (document == null)
+        return Results.NotFound();   // 404
+
+    return Results.Ok(document);         // 200 with the document
+});
 // TODO(7): GET /documents?search=contract      -> 200 with the matching documents
 // TODO(8): POST /documents/{id:guid}/versions  -> 400 for a bad file, 404 for an unknown id,
 //                                                 otherwise 201 with the new version
