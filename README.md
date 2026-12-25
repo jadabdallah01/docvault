@@ -22,7 +22,7 @@ Then send the requests in `src/DocVault.Api/requests.http`.
 
 ## Roadmap
 
-- [ ] Stage 1: API with in-memory storage and unit tests
-- [ ] Stage 2: SQL database with EF Core
+- [x] Stage 1: API with in-memory storage and unit tests
+- [x] Stage 2: SQL database with EF Core
 - [ ] Stage 3: real file upload, then Azure (Blob Storage, Azure SQL, App Service)
 - [ ] Stage 4: ask questions about a document (RAG)

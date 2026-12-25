@@ -19,4 +19,15 @@ public class DocumentRulesTests
     {
         Assert.Equal(expected, DocumentRules.IsValidFile(fileName, sizeBytes));
     }
+    [Theory]
+    [InlineData(1, true)]
+    [InlineData(200, true)]
+    [InlineData(201, false)]
+    [InlineData(0, false)]
+    public void IsValidTitle(int length, bool expected)
+    {
+        var title = new string('a', length);   // the letter "a" repeated
+
+        Assert.Equal(expected, DocumentRules.IsValidTitle(title));
+    }
 }
