@@ -1,26 +1,26 @@
-### Open this file in VS Code (REST Client extension) or Visual Studio, and click "Send request".
+
 @host = http://localhost:5000
 
-### 1. Create a document -> 201. Copy the id from the response.
+
 POST {{host}}/documents
 Content-Type: application/json
 
 { "title": "Site contract", "fileName": "contract.pdf", "sizeBytes": 2048 }
 
-### 2. A file type we don't allow -> 400
+
 POST {{host}}/documents
 Content-Type: application/json
 
 { "title": "Virus", "fileName": "virus.exe", "sizeBytes": 2048 }
 
-### 3. Search -> 200
+
 GET {{host}}/documents?search=contract
 
-### 4. Get one -> 200 (paste the id here)
-@id = a9e9a078-b264-4aa6-9a68-62fa00c66d4a
+
+@id = 319446af-42ea-4241-8c6b-d016d6f731s5
 GET {{host}}/documents/{{id}}
 
-### 5. Upload a second version -> 201
+
 POST {{host}}/documents/{{id}}/versions
 Content-Type: application/json
 
