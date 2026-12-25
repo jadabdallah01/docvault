@@ -1,7 +1,6 @@
 namespace DocVault.Api;
 
-// The endpoints only know this interface. Today the data lives in memory.
-// In stage 2 you'll write a SQL version, and the endpoints won't need to change.
+// Endpoints depend on this interface, so the storage can change without changing them.
 public interface IDocumentStore
 {
     Document Create(string title, string fileName, long sizeBytes);

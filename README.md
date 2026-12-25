@@ -3,8 +3,9 @@
 A small document management API built with C# and ASP.NET Core (.NET 10). It stores documents, keeps every version and lets you search by title.
 
 ## Run it
-
+You need the .NET 10 SDK, SQL Server LocalDB and the EF Core tool (`dotnet tool install --global dotnet-ef --version 10.*`).
 ```bash
+dotnet ef database update --project src/DocVault.Api
 dotnet test
 dotnet run --project src/DocVault.Api
 ```

@@ -4,8 +4,7 @@ public class InMemoryDocumentStore : IDocumentStore
 {
     private readonly Dictionary<Guid, Document> _documents = [];
 
-    // A web server handles many requests at the same time, and Dictionary isn't safe for that.
-    // Put the body of each method inside:  lock (_lock) { ... }
+    // Dictionary isn't safe for simultaneous requests, so every method locks before using it.
     private readonly Lock _lock = new();
 
 
