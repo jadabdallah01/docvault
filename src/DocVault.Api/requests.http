@@ -1,26 +1,24 @@
-
 @host = http://localhost:5000
-
-
+@id = a5f52d02-7fcd-44a0-b642-2187f3d56849
+### 1. Create a document -> 201
 POST {{host}}/documents
 Content-Type: application/json
 
 { "title": "Site contract", "fileName": "contract.pdf", "sizeBytes": 2048 }
 
-
+### 2. A file type we don't allow -> 400
 POST {{host}}/documents
 Content-Type: application/json
 
 { "title": "Virus", "fileName": "virus.exe", "sizeBytes": 2048 }
 
-
+### 3. Search -> 200
 GET {{host}}/documents?search=contract
 
-
-@id = 319446af-42ea-4241-8c6b-d016d6f731s5
+### 4. Get one -> 200
 GET {{host}}/documents/{{id}}
 
-
+### 5. Add a version -> 201
 POST {{host}}/documents/{{id}}/versions
 Content-Type: application/json
 

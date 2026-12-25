@@ -1,11 +1,12 @@
 using DocVault.Api;
-
+using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 // Dependency injection: whenever an endpoint asks for an IDocumentStore, hand it this one.
 // Singleton means one shared store for the whole app, so data survives between requests.
-builder.Services.AddSingleton<IDocumentStore, InMemoryDocumentStore>();
-
+builder.Services.AddScoped<IDocumentStore, SqlDocumentStore>();
+builder.Services.AddDbContext<DocVaultDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DocVault")));
 var app = builder.Build();
 
 app.MapPost("/documents", (CreateDocumentRequest request, IDocumentStore store) =>
