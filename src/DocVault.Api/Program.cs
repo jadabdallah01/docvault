@@ -11,13 +11,13 @@ var app = builder.Build();
 
 app.MapPost("/documents", (CreateDocumentRequest request, IDocumentStore store) =>
 {
-    if (string.IsNullOrWhiteSpace(request.Title))
-        return Results.BadRequest(new { error = "Title is required." });
+    if (!DocumentRules.IsValidTitle(request.Title))
+        return Results.BadRequest(new { error = "Title is required and can be at most 200 characters." });
 
     if (!DocumentRules.IsValidFile(request.FileName, request.SizeBytes))
         return Results.BadRequest(new { error = "File must be a PDF, DOCX or XLSX of at most 10 MB." });
 
-    var document = store.Create(request.Title, request.FileName!, request.SizeBytes);
+    var document = store.Create(request.Title!, request.FileName!, request.SizeBytes);
     return Results.Created($"/documents/{document.Id}", document); // 201 + where to find it
 });
 

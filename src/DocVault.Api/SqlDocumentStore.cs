@@ -22,7 +22,7 @@ public class SqlDocumentStore(DocVaultDbContext db) : IDocumentStore
         if (document == null)
             return null;
 
-        var version = new DocumentVersion(document.Versions.Count +1, fileName, sizeBytes, DateTimeOffset.UtcNow);
+        var version = new DocumentVersion(document.Versions.Count + 1, fileName, sizeBytes, DateTimeOffset.UtcNow);
         document.Versions.Add(version);
         db.SaveChanges();
         return version;
