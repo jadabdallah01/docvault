@@ -1,25 +1,51 @@
 @host = http://localhost:5000
 @id = a5f52d02-7fcd-44a0-b642-2187f3d56849
-### 1. Create a document -> 201
+
+### 1. Upload a document -> 201
 POST {{host}}/documents
-Content-Type: application/json
+Content-Type: multipart/form-data; boundary=docvault
 
-{ "title": "Site contract", "fileName": "contract.pdf", "sizeBytes": 2048 }
+--docvault
+Content-Disposition: form-data; name="title"
 
+Site contract
+--docvault
+Content-Disposition: form-data; name="file"; filename="contract.pdf"
+Content-Type: application/pdf
+
+< ./sample.pdf
+--docvault--
 ### 2. A file type we don't allow -> 400
 POST {{host}}/documents
-Content-Type: application/json
+Content-Type: multipart/form-data; boundary=docvault
 
-{ "title": "Virus", "fileName": "virus.exe", "sizeBytes": 2048 }
+--docvault
+Content-Disposition: form-data; name="title"
 
+Virus
+--docvault
+Content-Disposition: form-data; name="file"; filename="virus.exe"
+Content-Type: application/octet-stream
+
+< ./sample.pdf
+--docvault--
 ### 3. Search -> 200
 GET {{host}}/documents?search=contract
 
 ### 4. Get one -> 200
 GET {{host}}/documents/{{id}}
 
-### 5. Add a version -> 201
-POST {{host}}/documents/{{id}}/versions
-Content-Type: application/json
 
-{ "fileName": "contract-v2.pdf", "sizeBytes": 4096 }
+### 5. Upload a new version -> 201
+POST {{host}}/documents/{{id}}/versions
+Content-Type: multipart/form-data; boundary=docvault
+
+--docvault
+Content-Disposition: form-data; name="file"; filename="contract-v2.pdf"
+Content-Type: application/pdf
+
+< ./sample.pdf
+--docvault--
+
+### 6. Download version 1 -> 200
+GET {{host}}/documents/{{id}}/versions/1/file
