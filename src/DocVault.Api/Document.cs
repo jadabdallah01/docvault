@@ -11,6 +11,4 @@ public class Document
     public List<DocumentVersion> Versions { get; } = [];
 }
 
-// What a client sends us as JSON. Kept separate from Document, so clients can't set the Id or the history.
-public record CreateDocumentRequest(string? Title, string? FileName, long SizeBytes);
-public record AddVersionRequest(string? FileName, long SizeBytes);
+
